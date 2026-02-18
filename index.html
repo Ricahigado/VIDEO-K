@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Neon Karaoke</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: 'Press Start 2P', cursive;
+            background: radial-gradient(circle at top left, #0f0c29, #302b63, #24243e);
+            color: #00fff7;
+            text-align: center;
+            overflow-x: hidden;
+        }
+
+        h1 {
+            font-size: 36px;
+            color: #ff00ff;
+            text-shadow: 0 0 10px #ff00ff, 0 0 20px #00fff7;
+            margin-bottom: 20px;
+            animation: flicker 2s infinite alternate;
+        }
+
+        @keyframes flicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; }
+            20%, 22%, 24%, 55% { opacity: 0.5; }
+        }
+
+        .player {
+            margin: 20px 0;
+        }
+
+        video {
+            width: 80%;
+            border-radius: 12px;
+            outline: none;
+        }
+
+        select {
+            padding: 10px 15px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 14px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(90deg, #ff00ff, #00fff7);
+            color: #000;
+            font-weight: bold;
+        }
+
+        select:hover {
+            background: linear-gradient(90deg, #00fff7, #ff00ff);
+            color: #fff;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            background: linear-gradient(90deg, #ff00ff, #00fff7);
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            color: #000;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: linear-gradient(90deg, #00fff7, #ff00ff);
+            transform: scale(1.05);
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Karaoke</h1>
+
+<!-- Song selection -->
+<select id="songSelect" onchange="changeSong()">
+    <option value="KANIBALISMO">KANIBALISMO</option>
+    <option value="KALAPASTANGAN">KALAPASTANGAN</option>
+    <option value="TENSIONADO">TENSIONADO</option>
+</select>
+
+<div class="player">
+    <video id="videoPlayer" controls autoplay>
+        <source src="KANIBALISMO.mp4" type="video/mp4">
+        Your browser does not support video.
+    </video>
+</div>
+
+<button onclick="restartSong()">Restart Song</button>
+
+<script>
+    const videoPlayer = document.getElementById("videoPlayer");
+
+    // Video files in the same folder as this HTML
+    const songs = {
+        "KANIBALISMO": "KANIBALISMO.mp4",
+        "KALAPASTANGAN": "KALAPASTANGAN.mp4",
+        "TENSIONADO": "TENSIONADO.mp4"
+    };
+
+    function changeSong() {
+        const selectedSong = document.getElementById("songSelect").value;
+        videoPlayer.src = songs[selectedSong];
+        videoPlayer.load();
+        videoPlayer.play();
+    }
+
+    function restartSong() {
+        videoPlayer.currentTime = 0;
+        videoPlayer.play();
+    }
+</script>
+
+</body>
+</html>
